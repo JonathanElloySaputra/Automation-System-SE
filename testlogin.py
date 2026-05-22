@@ -14,6 +14,8 @@
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 import time
 
 # Setup driver (pastikan chromedriver sudah ada)
@@ -33,7 +35,9 @@ def test_login_success():
 
     time.sleep(2)
 
-    message = driver.find_element(By.ID, "flash").text
+    message = WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located((By.ID, "flash"))
+    ).text
     assert "You logged into a secure area!" in message
     print("Test 1 Passed: Login sukses")
 
@@ -48,12 +52,14 @@ def test_login_failed():
 
     time.sleep(2)
 
-    message = driver.find_element(By.ID, "flash").text
+    message = WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located((By.ID, "flash"))
+    ).text
     assert "Your password is invalid!" in message
     print("Test 2 Passed: Login gagal")
 
     time.sleep(2)
-    
+
 # Run tests
 test_login_success()
 test_login_failed()
